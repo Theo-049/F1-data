@@ -1,0 +1,165 @@
+.teams {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 80px auto;
+    width: 90%;
+    max-width: 1300px;
+    background-color: #1e1e1e;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px 40px;
+}
+
+.team-row {
+    display: grid;
+    grid-template-columns: 60px 1fr 60px 80px;
+    align-items: center;
+    justify-items: start;
+    width: 100%;
+    padding: 15px 20px;
+    border-bottom: 1px solid #e0e0e0;
+    height: 80px; /* Augmenter la hauteur par défaut */
+    box-sizing: border-box;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    background-color: #fff;
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateX(-50px);
+}
+
+.team-row.appear {
+    opacity: 1;
+    transform: translateX(0);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.team-row.first-place {
+    background-color: #fff8e1;
+    border-left: 6px solid #d4af37;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.team-row.second-place {
+    background-color: #f1f1f1;
+    border-left: 6px solid #c0c0c0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.team-row.third-place {
+    background-color: #f4e1d2;
+    border-left: 6px solid #cd7f32;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.team-row:last-child {
+    border-bottom: none;
+}
+
+.team-row:hover {
+    transform: translateY(-5px);
+    background-color: #f5f5f5;
+}
+
+.team-details {
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Augmenter l'espacement des éléments */
+    justify-content: flex-start;
+}
+
+.team-logo {
+    width: 40px; /* Agrandir l'icône du logo */
+    height: 40px;
+    border-radius: 8px;
+    background-color: #fff;
+    padding: 6px;
+    object-fit: contain;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.team-car {
+    width: 75px; /* Agrandir la taille de l'image du car */
+    height: 45px;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.team-name {
+    font-size: 1rem; /* Agrandir la taille du texte du nom de l'équipe */
+    font-weight: 600;
+    color: #333;
+    text-transform: uppercase;
+}
+
+.team-country {
+    font-size: 0.8rem; /* Agrandir la taille du texte du pays */
+    color: #757575;
+    text-transform: capitalize;
+}
+
+.team-points {
+    font-size: 1rem; /* Agrandir la taille des points */
+    font-weight: bold;
+    color: #333;
+    justify-self: end;
+}
+
+@media (max-width: 768px) {
+    .team-row {
+        grid-template-columns: 60px 1fr 60px 70px;
+    }
+
+    .team-logo {
+        width: 28px;
+        height: 28px;
+    }
+
+    .team-car {
+        width: 55px;
+        height: 32px;
+    }
+
+    .team-name {
+        font-size: 0.65rem;
+    }
+
+    .team-country {
+        font-size: 0.55rem;
+    }
+
+    .team-points {
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .teams {
+        padding: 15px 20px;
+        margin: 40px auto;
+    }
+
+    .team-row {
+        grid-template-columns: 1fr 2fr 60px 60px;
+        padding: 10px 15px;
+        height: auto;
+    }
+
+    .team-logo {
+        width: 28px;
+        height: 28px;
+    }
+
+    .team-name {
+        font-size: 0.6rem;
+    }
+
+    .team-country {
+        font-size: 0.5rem;
+    }
+
+    .team-points {
+        font-size: 0.7rem;
+    }
+}

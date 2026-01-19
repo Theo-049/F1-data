@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Émilie-Romagne 2024 - Données du Circuit</title>
+    <link rel="stylesheet" href="../../style/styledata.css">
+    <link rel="stylesheet" href="../../style/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../../accueil.html">
+                    <img src="../../image/logo_f1.png" alt="Logo F1">
+                </a>
+            </div>
+            <ul class="navbar-links">
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Résultats <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="../../saison2022/2022.html">saison 2022</a>
+                        <a href="../../saison2023/2023.html">saison 2023</a>
+                        <a href="../2024.html">saison 2024</a>
+                        <a href="../../graphique2022.html">Graphique saison 2022</a>
+                        <a href="../../graphique2023.html">Graphique saison 2023</a>
+                        <a href="../../graphique2024.html">Graphique saison 2024</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Classement écuries <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="../../saison2022/ecurie2022.html">Saison 2022</a>
+                        <a href="../../saison2023/ecurie2023.html">Saison 2023</a>
+                        <a href="../ecurie2024.html">Saison 2024</a>
+                        <a href="../../graphique_ecuries.html">Graphique écuries</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Classement pilotes <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="../../saison2022/pilotes2022.html">Saison 2022</a>
+                        <a href="../../saison2023/pilotes2023.html">Saison 2023</a>
+                        <a href="../pilotes2024.html">Saison 2024</a>
+                        <a href="../../graphique_pilotes.html">Graphique pilotes</a>
+                    </div>
+                </li>
+            </ul>
+            <!-- Menu hamburger -->
+            <div class="hamburger" id="hamburger">
+                &#9776; <!-- Symbole du hamburger -->
+            </div>
+        </nav>        
+    </header>
+    <div class="data-container" id="id02">
+        <div class="header">
+            <h1>Données du Circuit d'Émilie-Romagne 2024</h1>
+            <div class="track-image">
+                <img src="" alt="Tracé du Circuit d'Émilie-Romagne 2024" class="track-img">
+            </div>
+        </div>
+        <div class="data-section">
+            <h2>Informations générales :</h2>
+            <p><strong>Nombre de tours :</strong> <span id="laps"></span></p>
+            <p><strong>Nombre de virages :</strong> <span id="turns"></span></p>
+            <p><strong>Longueur :</strong> <span id="length"></span></p>
+        </div>
+        <div class="data-section">
+            <h2>Meilleur tour :</h2>
+            <p><strong>Meilleur tour en qualification :</strong> <span id="qualifying"></span></p>
+            <p><strong>Meilleur tour en course :</strong> <span id="race-time"></span></p>
+        </div>
+        <div class="data-section">
+            <h2>Résultats :</h2>
+            <p><strong>Pilote gagnant :</strong> <span id="winner"></span></p>
+            <p><strong>Temps du gagnant :</strong> <span id="winner-time"></span></p>
+            <p><strong>Vitesse moyenne :</strong> <span id="avg-speed-race"></span></p>
+            <p><strong>Écurie gagnante :</strong> <span id="winning-team"></span></p>
+        </div>
+    </div>
+
+    <script src="../script2024/script2024emilieromagne.js"></script>
+    <script>
+        document.getElementById('hamburger').addEventListener('click', function () {
+            const navbarLinks = document.querySelector('.navbar-links');
+            navbarLinks.classList.toggle('active'); // Ajoute/retire la classe "active" pour afficher/cacher le menu
+        });
+        document.querySelectorAll('.dropdown .dropbtn').forEach((button) => {
+    button.addEventListener('click', (event) => {
+        // Fermer les autres dropdowns
+        document.querySelectorAll('.dropdown').forEach((dropdown) => {
+            if (dropdown !== button.parentElement) {
+                dropdown.classList.remove('active');
+            }
+        });
+        // Activer/désactiver le dropdown actuel
+        const parent = button.parentElement;
+        parent.classList.toggle('active');
+        event.stopPropagation(); // Empêche la propagation du clic
+    });
+    });
+    
+    // Fermer le menu dropdown lorsque l'on clique en dehors
+    document.addEventListener('click', () => {
+    document.querySelectorAll('.dropdown').forEach((dropdown) => {
+        dropdown.classList.remove('active');
+    });
+    });
+    </script>
+</body>
+</html>

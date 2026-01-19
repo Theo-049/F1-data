@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page d'accueil - Formule 1</title>
+    <link rel="stylesheet" href="style/styles.css">
+</head>
+<body>
+    <!-- Vidéo en fond -->
+    <div class="video-background">
+        <video id="background-video" autoplay loop muted>
+            <source src="t.mp4" type="video/mp4">
+            Votre navigateur ne prend pas en charge les vidéos HTML5.
+        </video>
+    </div>
+
+    <!-- Contenu de la page -->
+    <div class="content">
+        <header>
+            <h1>Bienvenue sur le portail Formule 1</h1>
+            <p>Explorez les saisons, les classements, et les circuits comme jamais auparavant !</p>
+        </header>
+        <div class="buttons">
+            <a href="saison2022/2022.html" class="button">Saison 2022</a>
+            <a href="saison2023/2023.html" class="button">Saison 2023</a>
+            <a href="saison2024/2024.html" class="button">Saison 2024</a>
+            <a href="saison2022/ecurie2022.html" class="button">Écuries</a>
+            <a href="saison2022/pilotes2022.html" class="button">Pilotes</a>
+        </div>
+    </div>
+
+    <!-- Contrôles audio -->
+    <div class="audio-controls">
+        <button id="mute-button" class="audio-button">
+            🔇
+        </button>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" title="Volume">
+    </div>
+
+    <!-- Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const video = document.getElementById('background-video');
+    const muteButton = document.getElementById('mute-button');
+    const volumeSlider = document.getElementById('volume-slider');
+
+    // Initial settings
+    video.muted = true;
+
+    // Toggle mute/unmute
+    muteButton.addEventListener('click', () => {
+        video.muted = !video.muted;
+        muteButton.textContent = video.muted ? '🔇' : '🔊';
+    });
+
+    // Adjust volume
+    volumeSlider.addEventListener('input', (event) => {
+        video.volume = event.target.value;
+        if (video.volume === 0) {
+            video.muted = true;
+            muteButton.textContent = '🔇';
+        } else {
+            video.muted = false;
+            muteButton.textContent = '🔊';
+        }
+    });
+
+    // Restart video when page is restored from history
+    window.addEventListener('pageshow', (event) => {
+        if (event.persisted) { // Vérifie si la page est chargée depuis le cache
+            video.currentTime = 0;
+            video.play();
+        }
+    });
+});
+    </script>
+</body>
+</html>

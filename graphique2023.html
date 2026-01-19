@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparaison des Temps en Q3 2022 vs 2023</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e1e;
+            margin: 0;
+            padding: 0;
+        }
+        
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            margin-top:120px;
+        }
+
+        h2 {
+            color: #B1B363;
+            font-size: 24px;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .chart-container {
+            margin-bottom: 3rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .chart-container canvas {
+            margin: 0 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .section-divider {
+            margin: 2rem 0;
+            border-top: 1px solid #090A05;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="accueil.html">
+                    <img src="image/logo_f1.png" alt="Logo F1">
+                </a>
+            </div>
+            <ul class="navbar-links">
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Résultats <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="saison2022/2022.html">saison 2022</a>
+                        <a href="saison2023/2023.html">saison 2023</a>
+                        <a href="saison2024/2024.html">saison 2024</a>
+                        <a href="graphique2022.html">Graphique saison 2022</a>
+                        <a href="graphique2023.html">Graphique saison 2023</a>
+                        <a href="graphique2024.html">Graphique saison 2024</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Classement écuries <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="saison2022/ecurie2022.html">Saison 2022</a>
+                        <a href="saison2023/ecurie2023.html">Saison 2023</a>
+                        <a href="saison2024/ecurie2024.html">Saison 2024</a>
+                        <a href="graphique_ecuries.html">Graphique écuries</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Classement pilotes <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="saison2022/pilotes2022.html">Saison 2022</a>
+                        <a href="saison2023/pilotes2023.html">Saison 2023</a>
+                        <a href="saison2024/pilotes2024.html">Saison 2024</a>
+                        <a href="graphique_pilotes.html">Graphique pilotes</a>
+                    </div>
+                </li>
+            </ul>
+            <!-- Menu hamburger -->
+            <div class="hamburger" id="hamburger">
+                &#9776; <!-- Symbole du hamburger -->
+            </div>
+        </nav>        
+    </header>
+
+    <main>
+        <div class="chart-container">
+            <h2>Comparaison des Temps en Q3 - 2022 vs 2023</h2>
+            <canvas id="qualifyingComparisonChart" width="600" height="400"></canvas>
+        </div>
+
+        <div class="section-divider"></div>
+    </main>
+
+    <script>
+        document.getElementById('hamburger').addEventListener('click', function () {
+            const navbarLinks = document.querySelector('.navbar-links');
+            navbarLinks.classList.toggle('active'); // Ajoute/retire la classe "active" pour afficher/cacher le menu
+        });
+        document.querySelectorAll('.dropdown .dropbtn').forEach((button) => {
+    button.addEventListener('click', (event) => {
+        // Fermer les autres dropdowns
+        document.querySelectorAll('.dropdown').forEach((dropdown) => {
+            if (dropdown !== button.parentElement) {
+                dropdown.classList.remove('active');
+            }
+        });
+        // Activer/désactiver le dropdown actuel
+        const parent = button.parentElement;
+        parent.classList.toggle('active');
+        event.stopPropagation(); // Empêche la propagation du clic
+    });
+});
+
+// Fermer le menu dropdown lorsque l'on clique en dehors
+document.addEventListener('click', () => {
+    document.querySelectorAll('.dropdown').forEach((dropdown) => {
+        dropdown.classList.remove('active');
+    });
+});
+        const circuits = [
+            'Sakhir', 'Djeddah', 'Melbourne', 'Bakou', 'Miami', 'Monaco', 'Red Bull Ring',
+            'Hungaroring', 'Monza', 'Japan', 'Austin', 'Mexico', 'Yas Marina'
+        ];
+
+        const temps2022 = [
+            "1'30\"558", "1'28\"200", "1'17\"868", "1'41\"359", "1'28\"796", "1'11\"376", 
+            "1'04\"984", "1'17\"377", "1'20\"161", "1'29\"304", "1'34\"356", "1'17\"775", 
+            "1'23\"824"
+        ];
+
+        const temps2023 = [
+            "1'29\"708", "1'28\"265", "1'16\"732", "1'40\"203", "1'26\"841", "1'11\"365", 
+            "1'04\"391", "1'16\"609", "1'20\"294", "1'28\"877", "1'34\"723", "1'17\"166", 
+            "1'23\"445"
+        ];
+
+        function convertTimeToSeconds(time) {
+            const match = time.match(/(\d+)'(\d+)\"(\d+)/);
+            const minutes = parseInt(match[1]);
+            const seconds = parseInt(match[2]);
+            const milliseconds = parseInt(match[3]);
+            return minutes * 60 + seconds + milliseconds / 1000;
+        }
+
+        const temps2022InSeconds = temps2022.map(convertTimeToSeconds);
+        const temps2023InSeconds = temps2023.map(convertTimeToSeconds);
+        const diffInSeconds = temps2023InSeconds.map((time2023, index) => time2023 - temps2022InSeconds[index]);
+
+        const ctx = document.getElementById('qualifyingComparisonChart').getContext('2d');
+        const qualifyingComparisonChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: circuits,
+                datasets: [
+                    {
+                        label: 'Temps 2022',
+                        data: temps2022InSeconds,
+                        backgroundColor: 'rgba(255, 99, 132, 0.6)',
+                        borderColor: 'rgba(255, 99, 132, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Temps 2023',
+                        data: temps2023InSeconds,
+                        backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Différence (2023 - 2022)',
+                        data: diffInSeconds,
+                        type: 'line',
+                        borderColor: 'rgba(177, 179, 99, 1)',
+                        backgroundColor: 'rgba(177, 179, 99, 0.5)',
+                        fill: false,
+                        borderWidth: 2,
+                        pointRadius: 5
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: {
+                            display: true,
+                            text: 'Temps en secondes'
+                        }
+                    }
+                },
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            label: function(tooltipItem) {
+                                const time = tooltipItem.raw;
+                                const minutes = Math.floor(time / 60);
+                                const seconds = (time % 60).toFixed(3);
+                                return `${tooltipItem.dataset.label}: ${minutes}'${seconds}"`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

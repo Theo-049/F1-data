@@ -1,0 +1,362 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: "Arial", sans-serif;
+    background-color: #1e1e1e;
+    color: #b1b363;
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: #090a05;
+    padding: 15px 30px;
+    color: #b1b363;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  }
+  
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+  
+  .navbar .logo img {
+    height: 50px;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .navbar ul {
+    list-style-type: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+  }
+  
+  .navbar li {
+    margin: 0 15px;
+  }
+  
+  .navbar a {
+    color: #b1b363;
+    font-size: 1.2rem;
+    font-weight: bold;
+    padding: 10px;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+  }
+  
+  .navbar a:hover {
+    color: #d4af37;
+  }
+  
+  .arrow {
+    font-size: 0.8rem;
+    margin-left: 5px;
+    transition: transform 0.3s;
+  }
+  
+  .dropdown:hover .arrow {
+    transform: rotate(180deg);
+  }
+  
+  .navbar li.dropdown {
+    position: relative;
+  }
+  
+  .navbar li.dropdown:hover .dropdown-content {
+    display: block;
+  }
+  
+  .navbar .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #090a05;
+    min-width: 180px;
+    padding: 5px 0;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+  }
+  
+  .navbar .dropdown-content a {
+    color: #b1b363;
+    padding: 8px 15px;
+    display: block;
+    font-size: 1rem;
+    text-transform: none;
+    border-radius: 3px;
+    transition: background-color 0.2s ease-in-out;
+  }
+  
+  .navbar .dropdown-content a:hover {
+    background-color: #d4af37;
+    color: #090a05;
+  }
+  
+  .hamburger {
+    display: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: #b1b363;
+  }
+  
+  .navbar-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style-type: none;
+    padding: 0;
+    gap: 20px;
+  }
+  
+  .navbar-links.active {
+    display: flex;
+  }
+  
+  @media (max-width: 768px) {
+    .navbar ul {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      gap: 10px;
+    }
+  
+    .navbar-links.active {
+      display: flex;
+      flex-direction: column;
+      background-color: #090a05;
+      padding: 10px;
+      position: absolute;
+      top: 60px;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+  
+    .hamburger {
+      display: block;
+    }
+  
+    .dropdown-content {
+      position: static;
+      display: none;
+      width: 100%;
+      background-color: #090a05;
+    }
+  
+    .dropdown-content a {
+      padding: 15px;
+      text-align: center;
+    }
+  
+    .dropdown.active .dropdown-content {
+      display: block;
+    }
+  
+    .dropdown-content a:hover {
+      background-color: #d4af37;
+      color: #090a05;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .navbar {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  
+    .logo img {
+      height: 40px;
+    }
+  
+    .hamburger {
+      align-self: center;
+    }
+  
+    .navbar ul {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      gap: 10px;
+    }
+  
+    .navbar-links.active {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      padding: 10px;
+      background-color: #090a05;
+    }
+  
+    .calendar {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+  
+    .race {
+      height: auto;
+      padding: 15px;
+    }
+  
+    .race-image {
+      height: 120px;
+    }
+  
+    .race-circuit-title {
+      font-size: 1rem;
+    }
+  
+    .race-round {
+      font-size: 0.9rem;
+      padding: 5px 10px;
+    }
+  }
+  
+  main {
+    padding: 20px;
+  }
+  
+  .welcome-section {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+  .welcome-section h1 {
+    font-size: 2.5rem;
+    color: #b1b363;
+  }
+  
+  .welcome-section p {
+    font-size: 1.2rem;
+    color: #b1b363;
+  }
+  
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  
+  .buttons .button {
+    padding: 10px 20px;
+    background-color: #b1b363;
+    color: #090a05;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: background-color 0.3s;
+  }
+  
+  .buttons .button:hover {
+    background-color: #d4af37;
+  }
+  
+  .calendar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 100px;
+  }
+  
+  .race {
+    background-color: #090a05;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    height: 370px;
+  }
+  
+  .race:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.25);
+  }
+  
+  .race-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .race-flag {
+    width: 35px;
+    height: 22px;
+    object-fit: cover;
+  }
+  
+  .race-round {
+    font-size: 1.2rem;
+    color: #090a05;
+    background-color: #b1b363;
+    padding: 10px 20px;
+    border-radius: 0 12px 0 12px;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+  }
+  
+  .race-image {
+    filter: sepia(1) saturate(2) hue-rotate(20deg);
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-top: 20px;
+    transition: transform 0.3s ease;
+  }
+  
+  .race:hover .race-image {
+    transform: scale(1.05);
+  }
+  
+  .race-details {
+    margin-top: 20px;
+  }
+  
+  .race-circuit-title {
+    font-size: 1.4rem;
+    color: #b1b363;
+    margin-top: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+  }
+  
+  .race-circuit-subtitle {
+    font-size: 1rem;
+    color: #bbb;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  
+  .race-date {
+    font-size: 0.8rem;
+    color: #b1b363;
+    font-weight: normal;
+  }
+  

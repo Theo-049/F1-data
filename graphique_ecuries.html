@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évolution du Championnat Constructeur (2022-2024)</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e1e;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        main {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 20px;
+            margin-top: 120px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #B1B363;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 500px; /* Définir une hauteur spécifique pour mieux afficher le graphique */
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="accueil.html">
+                    <img src="image/logo_f1.png" alt="Logo F1">
+                </a>
+            </div>
+            <ul class="navbar-links">
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Résultats <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="saison2022/2022.html">saison 2022</a>
+                        <a href="saison2023/2023.html">saison 2023</a>
+                        <a href="saison2024/2024.html">saison 2024</a>
+                        <a href="graphique2022.html">Graphique saison 2022</a>
+                        <a href="graphique2023.html">Graphique saison 2023</a>
+                        <a href="graphique2024.html">Graphique saison 2024</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Classement écuries <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="saison2022/ecurie2022.html">Saison 2022</a>
+                        <a href="saison2023/ecurie2023.html">Saison 2023</a>
+                        <a href="saison2024/ecurie2024.html">Saison 2024</a>
+                        <a href="graphique_ecuries.html">Graphique écuries</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Classement pilotes <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="saison2022/pilotes2022.html">Saison 2022</a>
+                        <a href="saison2023/pilotes2023.html">Saison 2023</a>
+                        <a href="saison2024/pilotes2024.html">Saison 2024</a>
+                        <a href="graphique_pilotes.html">Graphique pilotes</a>
+                    </div>
+                </li>
+            </ul>
+            <!-- Menu hamburger -->
+            <div class="hamburger" id="hamburger">
+                &#9776; <!-- Symbole du hamburger -->
+            </div>
+        </nav>        
+    </header>
+    <main>
+        <h1>Évolution du Championnat Constructeur (2022-2024)</h1>
+        <div class="chart-container">
+            <canvas id="evolutionChart"></canvas>
+        </div>
+    </main>
+
+    <script>
+        // Code pour le menu hamburger
+        document.getElementById('hamburger').addEventListener('click', function () {
+            const navbarLinks = document.querySelector('.navbar-links');
+            navbarLinks.classList.toggle('active'); // Ajoute/retire la classe "active" pour afficher/cacher le menu
+        });
+        document.querySelectorAll('.dropdown .dropbtn').forEach((button) => {
+    button.addEventListener('click', (event) => {
+        // Fermer les autres dropdowns
+        document.querySelectorAll('.dropdown').forEach((dropdown) => {
+            if (dropdown !== button.parentElement) {
+                dropdown.classList.remove('active');
+            }
+        });
+        // Activer/désactiver le dropdown actuel
+        const parent = button.parentElement;
+        parent.classList.toggle('active');
+        event.stopPropagation(); // Empêche la propagation du clic
+    });
+});
+
+// Fermer le menu dropdown lorsque l'on clique en dehors
+document.addEventListener('click', () => {
+    document.querySelectorAll('.dropdown').forEach((dropdown) => {
+        dropdown.classList.remove('active');
+    });
+});
+        // Données des points des écuries
+        const teams = [
+            "Red Bull", "Ferrari", "Mercedes", "McLaren", "Aston Martin",
+            "Alpine", "Haas", "AlphaTauri", "Williams", "Alfa Romeo / Sauber"
+        ];
+
+        const points2022 = [759, 554, 515, 159, 55, 173, 37, 35, 8, 55];
+        const points2023 = [860, 406, 409, 302, 280, 120, 12, 25, 28, 16];
+        const points2024 = [589, 652, 468, 666, 94, 65, 58, 46, 17, 4];
+
+        // Couleurs spécifiques pour chaque écurie
+        const colors = {
+            "Red Bull": "#00008B",
+            "Ferrari": "#FF0000",
+            "Mercedes": "#800080",
+            "McLaren": "#FFA500",
+            "Aston Martin": "#008000",
+            "Alpine": "#ADD8E6",
+            "Haas": "#C0C0C0",
+            "AlphaTauri": "#1E90FF",
+            "Williams": "#4169E1",
+            "Alfa Romeo / Sauber": "#8B0000"
+        };
+
+        const ctx = document.getElementById('evolutionChart').getContext('2d');
+
+        const evolutionChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ["2022", "2023", "2024"],
+                datasets: teams.map((team, index) => ({
+                    label: team,
+                    data: [points2022[index], points2023[index], points2024[index]],
+                    backgroundColor: colors[team],
+                    borderColor: colors[team],
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.4,
+                }))
+            },
+            options: {
+                responsive: true, // Redimensionnement activé
+                maintainAspectRatio: false, // Permet l'adaptation selon l'espace disponible
+                plugins: {
+                    title: {
+                        display: true,
+                        text: "Évolution des Points des Écuries (2022-2024)",
+                        color: "#ffffff",
+                        font: { size: 24 }
+                    },
+                    legend: {
+                        labels: {
+                            color: "#ffffff",
+                            font: { size: 14 }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => `${context.dataset.label}: ${context.raw} points`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: "#ffffff", font: { size: 14 } },
+                        grid: { color: "rgba(255, 255, 255, 0.2)" }
+                    },
+                    y: {
+                        title: { display: true, text: "Points", color: "#ffffff", font: { size: 18 } },
+                        ticks: { color: "#ffffff", font: { size: 14 } },
+                        grid: { color: "rgba(255, 255, 255, 0.2)" }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

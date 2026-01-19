@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Évolution des Points des Pilotes (2022-2024)</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e1e;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        main {
+    max-width: 1400px;
+    margin: 2rem auto;
+    padding: 0 20px;
+    margin-top: 120px; /* Augmenter cette valeur */
+}
+
+        h1 {
+            text-align: center;
+            color: #B1B363;
+        }
+
+        .chart-container {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    max-width: 800px;
+    margin: 75px auto 0; /* Ajouter une marge supérieure ici */
+}
+
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="accueil.html">
+                    <img src="image/logo_f1.png" alt="Logo F1">
+                </a>
+            </div>
+            <ul class="navbar-links">
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Résultats <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="saison2022/2022.html">Saison 2022</a>
+                        <a href="saison2023/2023.html">Saison 2023</a>
+                        <a href="saison2024/2024.html">Saison 2024</a>
+                        <a href="graphique2022.html">Graphique Saison 2022</a>
+                        <a href="graphique2023.html">Graphique Saison 2023</a>
+                        <a href="graphique2024.html">Graphique Saison 2024</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Classement écuries <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="saison2022/ecurie2022.html">Saison 2022</a>
+                        <a href="saison2023/ecurie2023.html">Saison 2023</a>
+                        <a href="saison2024/ecurie2024.html">Saison 2024</a>
+                        <a href="graphique_ecuries.html">Graphique Écuries</a>
+                    </div>
+                </li>
+                <li class="dropdown">
+                    <a href="javascript:void(0)" class="dropbtn">
+                        Classement pilotes <span class="arrow">▼</span>
+                    </a>
+                    <div class="dropdown-content">
+                        <a href="saison2022/pilotes2022.html">Saison 2022</a>
+                        <a href="saison2023/pilotes2023.html">Saison 2023</a>
+                        <a href="saison2024/pilotes2024.html">Saison 2024</a>
+                        <a href="graphique_pilotes.html">Graphique Pilotes</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                &#9776;
+            </div>
+        </nav>
+    </header>
+
+    <h1>Évolution du Championnat pilotes (2022-2024)</h1>
+    <div class="chart-container">
+        <canvas id="evolutionChart"></canvas>
+    </div>
+
+    <script>
+        document.getElementById('hamburger').addEventListener('click', function () {
+            const navbarLinks = document.querySelector('.navbar-links');
+            navbarLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.dropdown .dropbtn').forEach((button) => {
+            button.addEventListener('click', (event) => {
+                document.querySelectorAll('.dropdown').forEach((dropdown) => {
+                    if (dropdown !== button.parentElement) {
+                        dropdown.classList.remove('active');
+                    }
+                });
+                const parent = button.parentElement;
+                parent.classList.toggle('active');
+                event.stopPropagation();
+            });
+        });
+
+        document.addEventListener('click', () => {
+            document.querySelectorAll('.dropdown').forEach((dropdown) => {
+                dropdown.classList.remove('active');
+            });
+        });
+
+        const drivers = [
+            "M. Verstappen", "L. Norris", "C. Leclerc", "O. Piastri", "C. Sainz Jr.", 
+            "G. Russell", "L. Hamilton", "S. Perez", "F. Alonso", "P. Gasly", 
+            "N. Hulkenberg", "Y. Tsunoda", "L. Stroll", "E. Ocon", "K. Magnussen", 
+            "A. Albon", "D. Ricciardo", "O. Bearman", "F. Colapinto", "G. Zhou", 
+            "L. Lawson", "V. Bottas", "L. Sargeant", "J. Doohan"
+        ];
+
+        const points2022 = [454, 122, 308, 0, 246, 275, 240, 305, 81, 23, 0, 12, 18, 92, 25, 4, 37, 0, 0, 6, 0, 49, 2, 0];
+        const points2023 = [575, 205, 206, 97, 200, 175, 234, 285, 206, 62, 9, 17, 74, 58, 3, 27, 6, 2, 0, 6, 2, 10, 1, 0];
+        const points2024 = [437, 374, 356, 292, 290, 245, 223, 152, 70, 42, 41, 30, 24, 23, 16, 12, 12, 7, 5, 4, 4, 0, 0, 0];
+
+        const colors = [
+            "#00008B", "#FFA500", "#FF0000", "#FFA500", "#FF0000", 
+            "#800080", "#800080", "#00008B", "#008000", "#ADD8E6", 
+            "#C0C0C0", "#1E90FF", "#008000", "#ADD8E6", "#C0C0C0", 
+            "#4169E1", "#1E90FF", "#C0C0C0", "#4169E1", "#8B0000", 
+            "#1E90FF", "#8B0000", "#4169E1", "#ADD8E6"
+        ];
+
+        const ctx = document.getElementById('evolutionChart').getContext('2d');
+
+        const evolutionChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: ["2022", "2023", "2024"],
+                datasets: drivers.map((driver, index) => ({
+                    label: driver,
+                    data: [points2022[index], points2023[index], points2024[index]],
+                    backgroundColor: colors[index],
+                    borderColor: colors[index],
+                    borderWidth: 2,
+                    fill: false,
+                    tension: 0.4,
+                }))
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: "Évolution des Points des Pilotes (2022-2024)",
+                        color: "#ffffff",
+                        font: { size: 24 }
+                    },
+                    legend: {
+                        labels: {
+                            color: "#ffffff",
+                            font: { size: 14 }
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: (context) => `${context.dataset.label}: ${context.raw} points`
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: "#ffffff", font: { size: 14 } },
+                        grid: { color: "rgba(255, 255, 255, 0.2)" }
+                    },
+                    y: {
+                        title: { display: true, text: "Points", color: "#ffffff", font: { size: 18 } },
+                        ticks: { color: "#ffffff", font: { size: 14 } },
+                        grid: { color: "rgba(255, 255, 255, 0.2)" }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
